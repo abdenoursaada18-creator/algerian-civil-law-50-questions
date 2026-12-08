@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة تفاعلية تضم 50 سؤالاً أساسياً في القانون المدني الجزائري مع التصحيح الفوري والسند القانوني.">
+    <title>القانون المدني الجزائري | 50 سؤالاً أساسياً للمواطن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f5132;
+            --primary-light: #198754;
+            --primary-soft: #ecfdf5;
+            --secondary: #b45309;
+            --bg-color: #f1f5f9;
+            --card-bg: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --correct-bg: #d1e7dd;
+            --correct-border: #0f5132;
+            --wrong-bg: #fee2e2;
+            --wrong-border: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            line-height: 1.75;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 860px;
+            background: var(--card-bg);
+            border-radius: 18px;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        /* شريط العنوان الأكاديمي العلوي */
+        .top-bar {
+            background: linear-gradient(135deg, #0b3d26, var(--primary));
+            color: #ffffff;
+            padding: 14px 26px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+
+        .top-bar-title {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .home-link-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 5px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .home-link-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* شاشة الترحيب */
+        .welcome-screen {
+            padding: 46px 34px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            border: 1px solid #a7f3d0;
+        }
+
+        .welcome-screen h1 {
+            font-size: 1.95rem;
+            color: var(--primary);
+            margin-bottom: 14px;
+            font-weight: 800;
+        }
+
+        .welcome-screen p {
+            color: var(--text-muted);
+            font-size: 1.06rem;
+            max-width: 650px;
+            margin: 0 auto 28px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin-bottom: 34px;
+        }
+
+        .feature-item {
+            background: #f8fafc;
+            padding: 16px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .feature-item strong {
+            display: block;
+            color: var(--primary);
+            font-size: 1.08rem;
+            margin-bottom: 4px;
+        }
+
+        .feature-item span {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 13px 32px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(25, 135, 84, 0.22);
+        }
+
+        .btn:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background: #334155;
+        }
+
+        .btn-secondary:hover {
+            background: #1e293b;
+            box-shadow: 0 6px 16px rgba(30, 41, 59, 0.22);
+        }
+
+        /* شاشة الاختبار */
+        .quiz-screen {
+            display: none;
+            padding: 30px;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .question-counter {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.05rem;
+        }
+
+        .score-badge {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 5px 14px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 1px solid #fcd34d;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .category-tag {
+            display: inline-block;
+            font-size: 0.88rem;
+            color: var(--secondary);
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 2px 12px;
+            border-radius: 999px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .question-text {
+            font-size: 1.28rem;
+            font-weight: 700;
+            margin-bottom: 22px;
+            color: var(--text-dark);
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: right;
+            padding: 15px 18px;
+            background: #f8fafc;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 1.03rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary-light);
+            background: var(--primary-soft);
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .option-btn.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-border);
+            color: #0a3622;
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--correct-border);
+            color: #fff;
+        }
+
+        .option-btn.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-border);
+            color: #7f1d1d;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--wrong-border);
+            color: #fff;
+        }
+
+        /* صندوق التصحيح والتعليل القانوني */
+        .feedback-box {
+            display: none;
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-size: 1rem;
+            animation: fadeIn 0.28s ease;
+        }
+
+        .feedback-box.correct-feedback {
+            background: var(--primary-soft);
+            border-right: 5px solid var(--primary);
+            color: #064e3b;
+        }
+
+        .feedback-box.wrong-feedback {
+            background: #fef2f2;
+            border-right: 5px solid var(--wrong-border);
+            color: #7f1d1d;
+        }
+
+        .feedback-title {
+            font-weight: 800;
+            font-size: 1.08rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .article-ref {
+            display: inline-block;
+            margin-top: 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            background: rgba(15, 23, 42, 0.06);
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+
+        .quiz-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        /* شاشة النتيجة النهائية */
+        .result-screen {
+            display: none;
+            padding: 42px 30px;
+            text-align: center;
+        }
+
+        .result-circle {
+            width: 146px;
+            height: 146px;
+            border-radius: 50%;
+            background: var(--primary-soft);
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+        }
+
+        .result-score {
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.1;
+        }
+
+        .result-total {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .result-screen h2 {
+            font-size: 1.75rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .result-screen p {
+            color: var(--text-muted);
+            max-width: 580px;
+            margin: 0 auto 28px;
+            font-size: 1.05rem;
+        }
+
+        .review-section {
+            text-align: right;
+            margin-top: 32px;
+            border-top: 2px solid var(--border-color);
+            padding-top: 24px;
+            display: none;
+        }
+
+        .review-item {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-right: 4px solid var(--wrong-border);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 14px;
+        }
+
+        .review-item h4 {
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .review-item p {
+            margin: 4px 0;
+            font-size: 0.95rem;
+        }
+
+        /* تذييل حقوق العمل والمطورين */
+        .site-footer {
+            background: #f8fafc;
+            border-top: 2px solid var(--border-color);
+            padding: 18px 24px;
+            text-align: center;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .site-footer .rights-text {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .site-footer .developers-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .dev-badge {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            color: var(--text-dark);
+            padding: 5px 15px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border: none;
+            }
+            .home-link-btn, .quiz-footer, .result-screen .btn {
+                display: none !important;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .welcome-screen h1 { font-size: 1.5rem; }
+            .question-text { font-size: 1.12rem; }
+            .quiz-screen, .welcome-screen, .result-screen { padding: 22px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- شريط العنوان الأكاديمي العلوي -->
+    <header class="top-bar">
+        <div class="top-bar-title">
+            <span>القانون المدني الجزائري — المبادئ المستقرة (الأمر 75-58)</span>
+        </div>
+        <button type="button" class="home-link-btn" onclick="restartQuiz()">الواجهة الرئيسية</button>
+    </header>
+
+    <!-- 1. واجهة الترحيب -->
+    <section class="welcome-screen" id="welcomeScreen">
+        <span class="badge">الدليل التفاعلي للثقافة القانونية — الجزائر</span>
+        <h1>مرحباً بك في أهم 50 سؤالاً قانونياً يحتاجها أي مواطن جزائري</h1>
+        <p>
+            اختبر معلوماتك في المبادئ الأساسية والراسخة في <strong>القانون المدني الجزائري</strong> (العقود، الملكية، المسؤولية، الأهلية، والحقوق اليومية) وفق النصوص الأصلية المستقرة التي لم يطرأ عليها تغيير جوهري.
+        </p>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <strong>50 سؤالاً أساسياً</strong>
+                <span>تغطي معاملات الحياة اليومية</span>
+            </div>
+            <div class="feature-item">
+                <strong>تصحيح فوري ومعلل</strong>
+                <span>مع ذكر السند والمادة القانونية</span>
+            </div>
+            <div class="feature-item">
+                <strong>نصوص مستقرة وأصلية</strong>
+                <span>مبادئ ثابتة في التقنين المدني</span>
+            </div>
+        </div>
+
+        <button type="button" class="btn" onclick="startQuiz()">
+            ابدأ الاختبار الآن ←
+        </button>
+    </section>
+
+    <!-- 2. واجهة الأسئلة -->
+    <section class="quiz-screen" id="quizScreen">
+        <div class="quiz-header">
+            <span class="question-counter" id="questionCounter">السؤال 1 من 50</span>
+            <span class="score-badge" id="scoreBadge">النتيجة: 0</span>
+        </div>
+
+        <div class="progress-bar-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <span class="category-tag" id="categoryTag">القسم: مبادئ عامة</span>
+        <div class="question-text" id="questionText">نص السؤال هنا...</div>
+
+        <div class="options-list" id="optionsList"></div>
+
+        <!-- صندوق التصحيح عند الإجابة -->
+        <div class="feedback-box" id="feedbackBox">
+            <span class="feedback-title" id="feedbackTitle"></span>
+            <span id="feedbackExplanation"></span>
+            <br>
+            <span class="article-ref" id="articleRef"></span>
+        </div>
+
+        <div class="quiz-footer">
+            <button type="button" class="btn" id="nextBtn" onclick="nextQuestion()" disabled>السؤال التالي ←</button>
+        </div>
+    </section>
+
+    <!-- 3. واجهة النتيجة النهائية -->
+    <section class="result-screen" id="resultScreen">
+        <div class="result-circle">
+            <span class="result-score" id="finalScore">0</span>
+            <span class="result-total" id="finalPercentage">من 50 (0%)</span>
+        </div>
+        <h2 id="resultTitle">أحسنت!</h2>
+        <p id="resultMessage">لقد أكملت جميع الأسئلة القانونية الأساسية.</p>
+
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="btn" onclick="restartQuiz()">إعادة الاختبار من البداية</button>
+            <button type="button" class="btn btn-secondary" id="toggleMistakesBtn" onclick="toggleMistakes()">عرض الأخطاء وتصحيحها</button>
+            <button type="button" class="btn btn-secondary" onclick="window.print()">طباعة / حفظ النتيجة</button>
+        </div>
+
+        <div class="review-section" id="reviewSection"></div>
+    </section>
+
+    <!-- تذييل حقوق العمل والمطورين -->
+    <footer class="site-footer" aria-label="حقوق العمل والمطورون">
+        <div class="rights-text">جميع حقوق العمل محفوظة — إعداد وتطوير:</div>
+        <div class="developers-list">
+            <span class="dev-badge">saada mohamed abdennour</span>
+            <span class="dev-badge">ahmed selikh</span>
+        </div>
+    </footer>
+</div>
+
+<script>
+    const questions = [
+        {
+            category: "تطبيق القانون وسريانه",
+            question: "ما هو المبدأ العام الذي يحكم الجهل بالقانون في الجزائر بعد نشره في الجريدة الرسمية ومضي المدة القانونية؟",
+            options: [
+                "لا يعذر أحد بجهل القانون",
+                "يعذر الأمي وكبار السن بجهل القانون",
+                "يعذر المواطن إذا أثبت عدم قراءته للجريدة الرسمية"
+            ],
+            correct: 0,
+            explanation: "بمجرد نشر القانون في الجريدة الرسمية ومضي المدة المحددة لنفاذه، يصبح ملزماً للجميع ولا يُقبل من أي شخص الاحتجاج بجهله.",
+            ref: "القاعدة الدستورية والمبادئ العامة للقانون المدني الجزائري"
+        },
+        {
+            category: "تطبيق القانون",
+            question: "إذا لم يجد القاضي نصاً تشريعياً يحكم النزاع المعروض عليه في القانون المدني، فإلى ماذا يرجع بالترتيب الأول؟",
+            options: [
+                "إلى العرف السائد في المنطقة",
+                "إلى مبادئ الشريعة الإسلامية",
+                "إلى مبادئ القانون الطبيعي وقواعد العدالة"
+            ],
+            correct: 1,
+            explanation: "رتب المشرع الجزائري مصادر القانون: التشريع أولاً، فإن لم يوجد فمبادئ الشريعة الإسلامية، ثم العرف، ثم مبادئ القانون الطبيعي وقواعد العدالة.",
+            ref: "المادة 01 من القانون المدني الجزائري"
+        },
+        {
+            category: "تطبيق القانون",
+            question: "متى يصبح القانون نافذاً بالجزائر العاصمة بعد نشره في الجريدة الرسمية (ما لم ينص القانون على خلاف ذلك)؟",
+            options: [
+                "في نفس لحظة طباعته",
+                "بعد مضي يوم كامل من تاريخ نشره",
+                "بعد مرور شهر كامل من النشر"
+            ],
+            correct: 1,
+            explanation: "يكون القانون نافذاً بالجزائر العاصمة بعد مضي يوم كامل من تاريخ نشره، وفي النواحي الأخرى بعد مضي يوم كامل من وصول الجريدة الرسمية إلى مقر الدائرة.",
+            ref: "المادة 04 من القانون المدني الجزائري"
+        },
+        {
+            category: "سريان القانون من حيث الزمان",
+            question: "هل يسري القانون الجديد بأثر رجعي على الوقائع والعقود التي تمت واكتملت في ظل القانون القديم؟",
+            options: [
+                "نعم، يسري دائماً على الماضي",
+                "لا يسري القانون إلا على ما يقع في المستقبل ولا يكون له أثر رجعي",
+                "يسري بأثر رجعي في جميع المعاملات المالية"
+            ],
+            correct: 1,
+            explanation: "الأصل العام هو عدم رجعية القوانين؛ فالقانون يحكم المستقبل ولا يمس الحقوق المكتسبة في الماضي إلا بنص خاص وفي غير المواد الجزائية.",
+            ref: "المادة 02 من القانون المدني الجزائري"
+        },
+        {
+            category: "الأشخاص والأهلية",
+            question: "متى تبدأ الشخصية القانونية للإنسان ومتى تنتهي حسب القانون المدني الجزائري؟",
+            options: [
+                "تبدأ ببلوغ سن 19 وتنتهي بالتقاعد",
+                "تبدأ بتمام ولادته حياً وتنتهي بموته",
+                "تبدأ عند تسجيله في الحالة المدنية فقط"
+            ],
+            correct: 1,
+            explanation: "تبدأ شخصية الإنسان بتمام ولادته حياً وتنتهي بموته، كما يتمتع الجنين بحقوق يحددها القانون بشرط أن يولد حياً.",
+            ref: "المادة 25 من القانون المدني الجزائري"
+        },
+        {
+            category: "الأهلية القانونية",
+            question: "ما هو سن الرشد المدني الكامل الذي يصبح فيه المواطن الجزائري كامل الأهلية لمباشرة حقوقه المدنية؟",
+            options: [
+                "18 سنة كاملة",
+                "19 سنة كاملة",
+                "21 سنة كاملة"
+            ],
+            correct: 1,
+            explanation: "كل شخص بلغ سن التاسعة عشرة (19) كاملة متمتعاً بقواه العقلية ولم يحجر عليه، يكون كامل الأهلية لمباشرة حقوقه المدنية.",
+            ref: "المادة 40 من القانون المدني الجزائري"
+        },
+        {
+            category: "الأهلية القانونية",
+            question: "ما هو سن التمييز في القانون المدني الجزائري الذي يعد الصغير دونه عديم التمييز؟",
+            options: [
+                "أقل من 13 سنة",
+                "أقل من 16 سنة",
+                "أقل من 10 سنوات"
+            ],
+            correct: 0,
+            explanation: "يُعتبر غير مميز من لم يبلغ الثالثة عشرة (13) سنة، وتكون جميع تصرفاته القانونية باطلة بطلاناً مطلقاً.",
+            ref: "المادة 42 من القانون المدني الجزائري"
+        },
+        {
+            category: "الأهلية القانونية",
+            question: "ما حكم التصرفات المالية التي يقوم بها الصبي المميز (من 13 إلى أقل من 19 سنة) إذا كانت ضارة به ضرراً محضاً كالتبرع بماله؟",
+            options: [
+                "صحيحة ونافذة فوراً",
+                "باطلة بطلاناً مطلقاً",
+                "موقوفة على إجازة المشتري"
+            ],
+            correct: 1,
+            explanation: "تصرفات القاصر المميز تكون صحيحة متى كانت نافعة له نفعاً محضاً (كقبول هبة)، وباطلة متى كانت ضارة به ضرراً محضاً (كالتبرع).",
+            ref: "المادة 83 من القانون المدني الجزائري"
+        },
+        {
+            category: "الحقوق اللصيقة بالشخصية",
+            question: "هل يجوز لأي مواطن التنازل عن حريته الشخصية أو عن أهليته القانونية بموجب عقد اتفاقي؟",
+            options: [
+                "نعم، إذا كان بمقابل مالي كبير",
+                "لا، ليس لأحد التنازل عن حريته ولا عن أهليته أو تعديل أحكامها",
+                "نعم، إذا تم توثيق العقد عند الموثق"
+            ],
+            correct: 1,
+            explanation: "الأهلية والحرية الشخصية من النظام العام، ولا يجوز لأي شخص التنازل عنهما أو تعديل أحكامهما بالاتفاق.",
+            ref: "المادة 45 و46 من القانون المدني الجزائري"
+        },
+        {
+            category: "الحقوق اللصيقة بالشخصية",
+            question: "إذا وقع اعتداء غير مشروع على حق من الحقوق الملازمة لشخصية المواطن (مثل اسمه أو صورته أو سمعته)، ماذا يحق له؟",
+            options: [
+                "طلب وقف هذا الاعتداء مع التعويض عما لحقه من ضرر",
+                "لا يحق له سوى الاعتذار الشفهي",
+                "المطالبة بالسجن المؤبد للمعتدي فقط"
+            ],
+            correct: 0,
+            explanation: "لكل من وقع عليه اعتداء غير مشروع في حق من الحقوق الملازمة لشخصيته أن يطلب وقف هذا الاعتداء والتعويض عما يكون قد لحقه من ضرر.",
+            ref: "المادة 47 من القانون المدني الجزائري"
+        },
+        {
+            category: "العقود والالتزامات",
+            question: "ما هي الأركان الأساسية التي لا ينعقد العقد بدونها في القانون المدني الجزائري؟",
+            options: [
+                "التراضي، المحل، والسبب (والشكلية في العقود الشكلية)",
+                "وجود شهود فقط",
+                "دفع العربون نقداً فقط"
+            ],
+            correct: 0,
+            explanation: "ينعقد العقد بمجرد أن يتبادل الطرفان التعبير عن إرادتيهما المتطابقتين مع توافر المحل والسبب المشروعين، ما لم يشترط القانون شكلية خاصة كالرسمية.",
+            ref: "المواد 59 إلى 98 من القانون المدني الجزائري"
+        },
+        {
+            category: "العقود والالتزامات",
+            question: "ما معنى القاعدة القانونية الشهيرة: (العقد شريعة المتعاقدين)؟",
+            options: [
+                "يجوز لأحد الطرفين إلغاء العقد وقتما يشاء منفرداً",
+                "لا يجوز نقض العقد ولا تعديله إلا باتفاق الطرفين أو للأسباب التي يقررها القانون",
+                "العقد أقوى من الدستور"
+            ],
+            correct: 1,
+            explanation: "العقد يلزم طرفيه كما يلزم القانون، فلا يستطيع طرف واحد الانفراد بتعديله أو إنهائه إلا باتفاق الطرف الآخر أو بنص قانوني.",
+            ref: "المادة 106 من القانون المدني الجزائري"
+        },
+        {
+            category: "العقود والالتزامات",
+            question: "كيف يجب تنفيذ العقود بين المواطنين حسب القانون المدني الجزائري؟",
+            options: [
+                "وفقاً لما اشتمل عليه العقد وبحسن نية",
+                "وفقاً لمصلحة الطرف الأقوى مادياً",
+                "بالحرف الواحد دون مراعاة حسن النية"
+            ],
+            correct: 0,
+            explanation: "يجب تنفيذ العقد طبقاً لما اشتمل عليه وبحسن نية، ولا يقتصر العقد على إلزام المتعاقد بما ورد فيه فحسب، بل يتناول أيضاً ما هو من مستلزماته.",
+            ref: "المادة 107 من القانون المدني الجزائري"
+        },
+        {
+            category: "الظروف الطارئة",
+            question: "إذا طرأت حوادث استثنائية عامة لم يكن في الوسع توقعها (مثل زلزال أو حرب) جعلت تنفيذ الالتزام مرهقاً جداً للمدين وليس مستحيلاً، ماذا يملك القاضي؟",
+            options: [
+                "فسخ العقد تلقائياً دون تعويض",
+                "رد الالتزام المرهق إلى الحد المعقول بعد الموازنة بين مصلحة الطرفين",
+                "إجبار المدين على التنفيذ ولو أدى ذلك لإفلاسه"
+            ],
+            correct: 1,
+            explanation: "هذه هي نظرية الظروف الطارئة؛ حيث يملك القاضي سلطة تعديل العقد ورد الالتزام المرهق إلى الحد المعقول، ويقع باطلاً كل اتفاق على خلاف ذلك.",
+            ref: "المادة 107 فقرة 3 من القانون المدني الجزائري"
+        },
+        {
+            category: "عيوب الإرادة",
+            question: "إذا وقع شخص في غلط جوهري عند إبرام العقد بحيث لولاه لما أبرم العقد، ما مصير هذا العقد؟",
+            options: [
+                "يكون قابلاً للإبطال لمصلحة من وقع في الغلط",
+                "يظل صحيحاً ولا يمكن الطعن فيه",
+                "ينفسخ بقوة القانون دون حكم قضائي"
+            ],
+            correct: 0,
+            explanation: "يجوز للمتعاقد الذي وقع في غلط جوهري أن يطلب إبطال العقد إذا كان المتعاقد الآخر قد وقع مثله في هذا الغلط، أو كان على علم به، أو كان من السهل عليه أن يتبينه.",
+            ref: "المادة 81 من القانون المدني الجزائري"
+        },
+        {
+            category: "عيوب الإرادة",
+            question: "ما هو التدليس الذي يجيز للمتعاقد طلب إبطال العقد؟",
+            options: [
+                "مجرد مدح البائع لسلعته بعبارات معتادة",
+                "استعمال حيل أو كتمان عمدي لواقعة جوهرية لولاها لما أبرم الطرف الآخر العقد",
+                "الاختلاف في السعر بعد البيع"
+            ],
+            correct: 1,
+            explanation: "يجوز إبطال العقد للتدليس إذا كانت الحيل التي لجأ إليها أحد المتعاقدين من الجسامة بحيث لولاها لما أبرم الطرف الثاني العقد.",
+            ref: "المادة 86 من القانون المدني الجزائري"
+        },
+        {
+            category: "عيوب الإرادة",
+            question: "ما حكم العقد الذي يبرمه شخص تحت تأثير رهبة وخوف شديد بعثه الطرف الآخر في نفسه دون وجه حق (الإكراه)؟",
+            options: [
+                "عقد صحيح نافذ",
+                "عقد قابل للإبطال",
+                "عقد ملزم للطرف المكرَه فقط"
+            ],
+            correct: 1,
+            explanation: "يجوز إبطال العقد للإكراه إذا تعاقد شخص تحت سلطان رهبة بينة بعثها المتعاقد الآخر في نفسه دون حق.",
+            ref: "المادة 88 من القانون المدني الجزائري"
+        },
+        {
+            category: "الغبن والاستغلال",
+            question: "خلال كم سنة يجب رفع دعوى إبطال العقد أو إنقاص الالتزامات في حالة الغبن الناتج عن استغلال طيش بين أو هوى جامح؟",
+            options: [
+                "خلال سنة واحدة من تاريخ العقد",
+                "خلال 15 سنة",
+                "خلال شهر واحد فقط"
+            ],
+            correct: 0,
+            explanation: "يجب أن ترفع دعوى الاستغلال والغبن خلال سنة واحدة من تاريخ العقد وإلا كانت غير مقبولة.",
+            ref: "المادة 90 من القانون المدني الجزائري"
+        },
+        {
+            category: "العربون",
+            question: "إذا دفع المشتري عربوناً عند إبرام العقد دون أن يتفقا على خلاف ذلك، ثم عدل (تراجع) المشتري عن العقد، ما حكم العربون؟",
+            options: [
+                "يسترد المشتري العربون كاملاً",
+                "يفقد المشتري قيمة العربون الذي دفعه",
+                "يدفع المشتري ضعف العربون"
+            ],
+            correct: 1,
+            explanation: "دفع العربون وقت إبرام العقد يفيد أن لكل من المتعاقدين الحق في العدول عنه؛ فإن عدل من دفع العربون فقده، وإن عدل من قبضه رد ضعفه.",
+            ref: "المادة 72 مكرر من القانون المدني الجزائري"
+        },
+        {
+            category: "العربون",
+            question: "في المقابل، إذا قبض البائع عربوناً ثم تراجع (عدل) هو عن إتمام البيع، ماذا يلزمه القانون؟",
+            options: [
+                "رد نفس مبلغ العربون فقط",
+                "رد ضعف مبلغ العربون للطرف الآخر",
+                "الاحتفاظ بنصف العربون"
+            ],
+            correct: 1,
+            explanation: "إذا عدل من قبض العربون عن العقد التزم برد ضعفه، ولو لم يترتب على العدول أي ضرر.",
+            ref: "المادة 72 مكرر من القانون المدني الجزائري"
+        },
+        {
+            category: "المسؤولية التقصيرية",
+            question: "ما هي القاعدة الذهبية للمسؤولية المدنية عن الفعل الشخصي في القانون المدني الجزائري؟",
+            options: [
+                "كل فعل أيا كان يرتكبه الشخص بخطئه، ويسبب ضرراً للغير يلزم من كان سبباً في حدوثه بالتعويض",
+                "لا تعويض إلا إذا كان الخطأ جريمة يعاقب عليها قانون العقوبات",
+                "يعوض الشخص عن الضرر المادي دون الضرر المعنوي"
+            ],
+            correct: 0,
+            explanation: "هذه هي القاعدة العامة في المسؤولية التقصيرية: خطأ + ضرر + علاقة سببية = التزام بالتعويض.",
+            ref: "المادة 124 من القانون المدني الجزائري"
+        },
+        {
+            category: "المسؤولية التقصيرية",
+            question: "هل يشمل التعويض في المسؤولية التقصيرية الضرر المعنوي (الأدبي) أم يقتصر على الضرر المادي فقط؟",
+            options: [
+                "يقتصر على الخسائر المالية المادية فقط",
+                "يشمل التعويض الضرر المعنوي كذلك (كل مساس بالحرية أو الشرف أو السمعة)",
+                "لا تعويض عن الضرر المعنوي في القانون الجزائري"
+            ],
+            correct: 1,
+            explanation: "نص القانون صراحة على أن يشمل التعويض الضرر المعنوي كذلك، وكل مساس بالحرية أو الشرف أو السمعة.",
+            ref: "المادة 182 مكرر من القانون المدني الجزائري"
+        },
+        {
+            category: "المسؤولية التقصيرية",
+            question: "من هو المسؤول مدنياً عن الضرر الذي يحدثه القاصر الذي لم يبلغ سن الرشد ويقيم مع والديه؟",
+            options: [
+                "القاصر وحده من ماله الخاص",
+                "الأب ثم الأم اللذان يمارسان حق الحضانة (ما لم يثبتا قيامهما بواجب الرقابة)",
+                "الدولة هي التي تدفع التعويض"
+            ],
+            correct: 1,
+            explanation: "يكون الأب ثم الأم مسؤولين عن الضرر الذي يسببه أولادهما القصر الساكنون معهما، وتنتفي المسؤولية إذا أثبتا أنهما قاما بواجب الرقابة أو أن الضرر كان لا بد واقعاً ولو قاما بهذا الواجب.",
+            ref: "المادة 134 من القانون المدني الجزائري"
+        },
+        {
+            category: "مسؤولية المتبوع عن التابع",
+            question: "إذا تسبب عامل أو سائق أثناء تأدية وظيفته في ضرر للغير بخطئه، من يكون مسؤولاً أمام المتضرر؟",
+            options: [
+                "العامل وحده ولا علاقة لصاحب العمل",
+                "المتبوع (صاحب العمل) يكون مسؤولاً عن الضرر الذي يحدثه تابعه بعمله غير المشروع متى كان واقعاً منه في حال تأدية وظيفته أو بسببها",
+                "يسقط حق المتضرر في التعويض"
+            ],
+            correct: 1,
+            explanation: "يسأل المتبوع عن أفعال تابعه أثناء تأدية الوظيفة أو بسببها، وللمتبوع بعد دفع التعويض حق الرجوع على التابع إذا ارتكب خطأً جسيماً.",
+            ref: "المادة 136 و137 من القانون المدني الجزائري"
+        },
+        {
+            category: "حراسة الأشياء",
+            question: "إذا سقطت شرفة منزل أو انهار بناء بسبب إهمال صيانته أو قدمه وألحق ضرراً بالمارة، من المسؤول؟",
+            options: [
+                "حارس البناء (المالك عادة) ما لم يثبت أن الحادث لا يرجع سببه إلى إهمال في الصيانة أو قدم في البناء",
+                "المقاول الذي بناه قبل 50 سنة",
+                "البلدية في جميع الأحوال"
+            ],
+            correct: 0,
+            explanation: "حارس البناء ولو لم يكن مالكاً له مسؤول عما يحدثه انهدام البناء من ضرر ولو كان انهداماً جزئياً، ما لم يثبت انتفاء الإهمال والقدم.",
+            ref: "المادة 140 فقرة 2 من القانون المدني الجزائري"
+        },
+        {
+            category: "حراسة الحيوان",
+            question: "إذا ألحق حيوان أليف أو غير أليف ضرراً بشخص أو بممتلكاته، من يتحمل المسؤولية المدنية؟",
+            options: [
+                "لا مسؤولية على أحد لأن الحيوان غير عاقل",
+                "حارس الحيوان (ولو ضل الحيوان أو تسرب) ما لم يثبت أن وقوع الحادث كان بسبب أجنبي لا يد له فيه",
+                "المتضرر لأنه اقترب من الحيوان"
+            ],
+            correct: 1,
+            explanation: "حارس الحيوان مسؤول عما يحدثه الحيوان من ضرر ولو ضل الحيوان أو تسرب، ما لم يثبت السبب الأجنبي (قوة قاهرة أو خطأ المتضرر أو الغير).",
+            ref: "المادة 139 من القانون المدني الجزائري"
+        },
+        {
+            category: "حالات الإعفاء من المسؤولية",
+            question: "ما حكم الشخص الذي يسبب ضرراً للغير وهو في حالة دفاع شرعي عن نفسه أو ماله أو نفس الغير أو ماله؟",
+            options: [
+                "يكون غير مسؤول مدنياً بشرط ألا يجاوز القدر الضروري لدفع الاعتداء",
+                "يدفع التعويض كاملاً للمعتدي",
+                "يتقاسم التعويض مع المعتدي"
+            ],
+            correct: 0,
+            explanation: "من أحدث ضرراً وهو في حالة دفاع شرعي عن نفسه أو ماله أو عن نفس الغير أو ماله كان غير مسؤول، على ألا يجاوز في ذلك القدر الضروري.",
+            ref: "المادة 128 من القانون المدني الجزائري"
+        },
+        {
+            category: "الإثراء بلا سبب",
+            question: "إذا قام شخص بدفع دين عن طريق الخطأ لشخص غير دائن له (دفع غير المستحق)، هل يحق له استرداد ما دفع؟",
+            options: [
+                "لا، لأن القانون لا يحمي المخطئين",
+                "نعم، من تسلم على سبيل الوفاء ما ليس مستحقاً له وجب عليه رده",
+                "يسترد نصف المبلغ فقط"
+            ],
+            correct: 1,
+            explanation: "تطبيقاً لقاعدة الإثراء بلا سبب، يلتزم كل من تسلم شيئاً دون وجه حق برده إلى صاحبه.",
+            ref: "المادة 143 من القانون المدني الجزائري"
+        },
+        {
+            category: "التعسف في استعمال الحق",
+            question: "هل يجوز للمواطن استعمال حقه القانوني لمجرد الإضرار بجاره (مثلاً بناء جدار عالٍ بلا فائدة لحجب الضوء والهواء عن الجار)؟",
+            options: [
+                "نعم، هو حر في ملكه يفعل ما يشاء",
+                "لا، يعتبر ذلك تعسفاً في استعمال الحق ويمنعه القانون",
+                "نعم، بشرط أن يدفع ضريبة للبلدية"
+            ],
+            correct: 1,
+            explanation: "يكون استعمال الحق غير مشروع إذا لم يقصد به سوى الإضرار بالغير، أو كانت المصالح التي يرمي إلى تحقيقها قليلة الأهمية بحيث لا تتناسب البتة مع ما يصيب الغير من ضرر بسببها.",
+            ref: "المادة 124 مكرر من القانون المدني الجزائري"
+        },
+        {
+            category: "الإثبات المدني",
+            question: "على من يقع عبء الإثبات في الدعاوى المدنية كأصل عام؟",
+            options: [
+                "على المدعى عليه دائماً",
+                "على الدائن إثبات الالتزام وعلى المدين إثبات التخلص منه (البينة على من ادعى)",
+                "على القاضي البحث عن الأدلة بنفسه"
+            ],
+            correct: 1,
+            explanation: "على الدائن إثبات الالتزام وعلى المدين إثبات التخلص منه، وهي القاعدة الشرعية والقانونية الراسخة: البينة على من ادعى.",
+            ref: "المادة 323 من القانون المدني الجزائري"
+        },
+        {
+            category: "الإثبات بالكتابة",
+            question: "في التصرفات القانونية المدنية (غير التجارية) التي تزيد قيمتها عن 100.000 دينار جزائري، كيف يجب إثباتها كأصل عام؟",
+            options: [
+                "بشهادة الشهود فقط",
+                "بالكتابة (عقد رسمي أو عرفي)، ولا يجوز إثباتها بشهادة الشهود إلا في حالات استثنائية",
+                "باليمن الحاسمة فقط"
+            ],
+            correct: 1,
+            explanation: "في غير المواد التجارية إذا كان التصرف القانوني تزيد قيمته عن 100.000 دج أو كان غير محدد القيمة، فلا تجوز شهادة الشهود في إثبات وجوده أو انقضائه ما لم يوجد نص يقضي بغير ذلك.",
+            ref: "المادة 333 من القانون المدني الجزائري"
+        },
+        {
+            category: "العقد الرسمي والعرفي",
+            question: "ما هي الحجية القانونية للعقد الرسمي الذي يحرره موثق أو موظف عمومي مختص؟",
+            options: [
+                "يعتبر حجة على الناس كافة بما دون فيه من أمور قام بها محرره في حدود مهمته، ولا يُطعن فيه إلا بالتزوير",
+                "يمكن إنكاره بمجرد التوقيع",
+                "حجيته أقل من شهادة الشهود"
+            ],
+            correct: 0,
+            explanation: "العقد الرسمي حجة قاطعة فيما أثبته الموثق أو الموظف العام بنفسه أو وقع من ذوي الشأن في حضوره، ولا يمكن دحضه إلا عن طريق دعوى التزوير.",
+            ref: "المادة 324 مكرر 5 من القانون المدني الجزائري"
+        },
+        {
+            category: "الورقة العرفية",
+            question: "متى يكون العقد العرفي (الموقع بين طرفين دون موثق) حجة في تاريخه على الغير؟",
+            options: [
+                "بمجرد كتابته في المنزل",
+                "من يوم أن يكون له تاريخ ثابت (كتسجيله، أو ثبوت مضمونه في ورقة رسمية، أو وفاة أحد الموقعين)",
+                "بعد مرور أسبوع من توقيعه"
+            ],
+            correct: 1,
+            explanation: "لا يكون العقد العرفي حجة على الغير في تاريخه إلا منذ أن يكون له تاريخ ثابت، وذلك حماية للغير من التواطؤ بتقديم التواريخ.",
+            ref: "المادة 328 من القانون المدني الجزائري"
+        },
+        {
+            category: "اليمين الحاسمة",
+            question: "إذا وجه أحد الخصمين للآخر (اليمين الحاسمة) لعدم وجود دليل لديه، فحلفها الخصم، ما النتيجة؟",
+            options: [
+                "يخسر من وجه اليمين دعواه نهائياً في تلك الواقعة",
+                "تستمر المحاكمة بشهادة الشهود",
+                "تُعاد اليمين مرة أخرى"
+            ],
+            correct: 0,
+            explanation: "من وجهت إليه اليمين الحاسمة فحلفها حُسم النزاع لصالحه، ومن نكل عنها (رفض حلفها دون ردها) خسر دعواه.",
+            ref: "المادة 343 و347 من القانون المدني الجزائري"
+        },
+        {
+            category: "عقد البيع",
+            question: "متى تنتقل ملكية العقار (أرض أو شقة) في القانون المدني الجزائري؟",
+            options: [
+                "بمجرد الاتفاق الشفهي ودفع الثمن",
+                "لا تنتقل الملكية والحقوق العينية الأخرى في العقار إلا إذا روعيت الإجراءات التي ينص عليها القانون وأخصها الشهر العقاري",
+                "بمجرد تسليم المفاتيح"
+            ],
+            correct: 1,
+            explanation: "في العقارات، لا تنتقل الملكية لا بين المتعاقدين ولا في حق الغير إلا بتحرير العقد في الشكل الرسمي وشهره في المحافظة العقارية.",
+            ref: "المادة 793 من القانون المدني الجزائري"
+        },
+        {
+            category: "عقد البيع",
+            question: "في بيع المنقول المعين بالذات (كسيارة أو جهاز معين)، متى تنتقل ملكيته كأصل عام بين البائع والمشتري؟",
+            options: [
+                "بمجرد إبرام العقد وتطابق الإرادتين (مع مراعاة إجراءات نقل البطاقة الرمادية للسيارات إدارياً)",
+                "بعد مرور سنة من الشراء",
+                "عند استهلاك الشيء"
+            ],
+            correct: 0,
+            explanation: "تنتقل ملكية المنقول المعين بالذات بمجرد العقد، أما المنقول المعين بنوعه فقط فلا تنتقل ملكيته إلا بإفرازه.",
+            ref: "المادة 165 و166 من القانون المدني الجزائري"
+        },
+        {
+            category: "ضمان العيوب الخفية",
+            question: "إذا اشترى مواطن سلعة ثم ظهر فيها عيب قديم وخفي ينقص من قيمتها أو يجعلها غير صالحة للاستعمال، ماذا يضمن له القانون؟",
+            options: [
+                "لا شيء لأن البضاعة المباعة لا ترد ولا تستبدل",
+                "ضمان العيوب الخفية؛ حيث يحق للمشتري طلب فسخ البيع ورد الثمن أو إنقاص الثمن",
+                "يحق له طلب الاستبدال فقط"
+            ],
+            correct: 1,
+            explanation: "يكون البائع ملزماً بالضمان إذا لم يشتمل المبيع على الصفات التي تعهد بوجودها أو إذا كان بالمبيع عيب ينقص من قيمته أو من نفعه، ولو لم يكن البائع عالماً بوجود العيب.",
+            ref: "المادة 379 من القانون المدني الجزائري"
+        },
+        {
+            category: "ضمان العيوب الخفية",
+            question: "خلال كم سنة تسقط دعوى ضمان العيوب الخفية من وقت تسليم المبيع؟",
+            options: [
+                "تسقط بانقضاء سنة واحدة من وقت تسليم المبيع (ما لم يلتزم البائع بالضمان لمدة أطول أو تعمد إخفاء العيب غشاً)",
+                "تسقط بعد 10 سنوات",
+                "تسقط بعد 3 أيام"
+            ],
+            correct: 0,
+            explanation: "تسقط بالتقادم دعوى الضمان إذا انقضت سنة من وقت تسليم المبيع، إلا إذا أثبت المشتري أن البائع تعمد إخفاء العيب غشاً منه.",
+            ref: "المادة 383 من القانون المدني الجزائري"
+        },
+        {
+            category: "عقد الهبة",
+            question: "في أي شكل قانوني يجب أن تنعقد الهبة (التبرع بعقار أو منقول دون تسليم فوري) لتكون صحيحة في الجزائر؟",
+            options: [
+                "بالاتفاق الشفهي أمام الجيران",
+                "يجب أن تتم الهبة بعقد رسمي وإلا كانت باطلة",
+                "تكفي رسالة نصية"
+            ],
+            correct: 1,
+            explanation: "تنعقد الهبة بإيجاب وقبول وتتم بالقبض، ويجب أن يكون عقد الهبة رسمياً وإلا كان باطلاً بطلاناً مطلقاً.",
+            ref: "المادة 206 من قانون الأسرة و324 مكرر 1 من القانون المدني الجزائري"
+        },
+        {
+            category: "القرض والفائدة",
+            question: "ما هو حكم اشتراط الفائدة الربوية في القروض المبرمة بين الأفراد (المواطنين) في القانون المدني الجزائري؟",
+            options: [
+                "القرض بين الأفراد يكون بدون أجر دائماً، ويقع باطلاً كل نص يقضي بخلاف ذلك",
+                "يجوز اشتراط فائدة تصل إلى 10%",
+                "يجوز إذا تم توثيقه"
+            ],
+            correct: 0,
+            explanation: "القرض بين الأفراد يكون دائماً بغير أجر (بدون فائدة)، ويقع باطلاً كل شرط يقضي بغير ذلك.",
+            ref: "المادة 454 من القانون المدني الجزائري"
+        },
+        {
+            category: "الوكالة",
+            question: "هل يجوز للوكيل أن يتجاوز حدود الوكالة المرسومة له من طرف الموكل؟",
+            options: [
+                "نعم، يتصرف في أموال الموكل كما يشاء",
+                "ليس للوكيل أن يتجاوز حدود الوكالة، وإلا نفذ التصرف في حقه الشخصي لا في حق الموكل (ما لم يقره الموكل)",
+                "يجوز له بيع عقارات الموكل بموجب وكالة عامة للإدارة"
+            ],
+            correct: 1,
+            explanation: "الوكالة العامة لا تخول للوكيل إلا أعمال الإدارة، أما أعمال التصرف (كالبيع والرهن والهبة) فتستلزم وكالة خاصة.",
+            ref: "المادة 573 و574 من القانون المدني الجزائري"
+        },
+        {
+            category: "حق الملكية",
+            question: "ما هي العناصر الثلاثة التي يخولها حق الملكية التام لصاحبه في القانون المدني؟",
+            options: [
+                "حق الاستعمال، وحق الاستغلال، وحق التصرف",
+                "حق السكن فقط",
+                "حق الحراسة والبيع فقط"
+            ],
+            correct: 0,
+            explanation: "لمالك الشيء وحده في حدود القانون حق استعماله واستغلاله والتصرف فيه.",
+            ref: "المادة 674 من القانون المدني الجزائري"
+        },
+        {
+            category: "نزع الملكية",
+            question: "هل يجوز حرمان أي مواطن من ملكيته الخاصة في الجزائر؟",
+            options: [
+                "لا يجوز حرمان أحد من ملكيته إلا في الأحوال التي يقررها القانون وبشرط تعويضه عنها تعويضاً عادلاً ومسبقاً",
+                "يجوز للإدارة أخذ العقار دون تعويض",
+                "يجوز بمجرد قرار شفهي"
+            ],
+            correct: 0,
+            explanation: "الملكية الخاصة مصونة، ولا يجوز نزعها إلا للمنفعة العامة وفي إطار القانون ومقابل تعويض عادل ومنصف.",
+            ref: "المادة 677 من القانون المدني الجزائري"
+        },
+        {
+            category: "الجوار والارتفاق",
+            question: "ما هي المسافة القانونية التي يجب على الجار تركها لفتح مطل مواجه (نافذة تطل مباشرة) على عقار جاره؟",
+            options: [
+                "متران (2 متر) على الأقل من وجه الحائط الذي فيه المطل إلى الخط الفاصل بين العقارين",
+                "نصف متر فقط",
+                "لا توجد أي مسافة محددة"
+            ],
+            correct: 0,
+            explanation: "لا يجوز للجار أن يكون له على جاره مطل مواجه على مسافة تقل عن مترين (2م)، وتقاس المسافة من ظهر الحائط الذي يوجد به المطل.",
+            ref: "المادة 709 من القانون المدني الجزائري"
+        },
+        {
+            category: "الجوار والارتفاق",
+            question: "وما هي المسافة القانونية لفتح مطل منحرف (نافذة جانبية) على عقار الجار؟",
+            options: [
+                "ستون سنتيمتراً (60 سم) على الأقل",
+                "عشرة سنتيمترات",
+                "ثلاثة أمتار"
+            ],
+            correct: 0,
+            explanation: "لا يجوز أن يكون للجار على جاره مطل منحرف على مسافة تقل عن ستين (60) سنتيمتراً من حرف المطل.",
+            ref: "المادة 710 من القانون المدني الجزائري"
+        },
+        {
+            category: "الملكية الشائعة",
+            question: "إذا ورث إخوة عقاراً وأصبح مملوكاً لهم على الشيوع، هل يجوز إجبار أحدهم على البقاء في الشيوع دائماً؟",
+            options: [
+                "نعم، يبقى الشيوع للأبد",
+                "لكل شريك أن يطالب بقسمة المال الشائع ما لم يكن مجبراً على البقاء في الشيوع بمقتضى نص أو اتفاق",
+                "لا تجوز القسمة إلا بموافقة الجيران"
+            ],
+            correct: 1,
+            explanation: "لا يُجبر أحد على البقاء في الشيوع، ولكل شريك طلب القسمة (ودياً أو قضائياً) لفرز نصيبه.",
+            ref: "المادة 722 من القانون المدني الجزائري"
+        },
+        {
+            category: "حق الشفعة",
+            question: "ما المقصود بـ (حق الشفعة) في القانون المدني الجزائري؟",
+            options: [
+                "رخصة تجيز الحلول محل المشتري في بيع العقار في الأحوال وبالشروط المنصوص عليها قانوناً",
+                "حق أخذ مال الجار مجاناً",
+                "إلغاء عقد الإيجار بالقوة"
+            ],
+            correct: 0,
+            explanation: "الشفعة هي رخصة تجيز للشفيع (كالشريك في الشيوع أو صاحب الرقبة أو المنتفع) الحلول محل المشتري في بيع العقار بشروط محددة.",
+            ref: "المادة 794 من القانون المدني الجزائري"
+        },
+        {
+            category: "الحيازة والتقادم المكسب",
+            question: "كم مدة الحيازة القانونية الهادئة والعلنية والمستمرة بنية التملك التي تكسب الحائز ملكية العقار غير المسجل بالتقادم الطويل؟",
+            options: [
+                "15 سنة كاملة",
+                "3 سنوات",
+                "30 سنة"
+            ],
+            correct: 0,
+            explanation: "من حاز منقولاً أو عقاراً غير مسجل دون أن يكون مالكاً له أو خاصاً به، صار له ذلك ملكاً إذا استمرت حيازته له مدة خمس عشرة (15) سنة بدون انقطاع.",
+            ref: "المادة 827 من القانون المدني الجزائري"
+        },
+        {
+            category: "حيازة المنقول",
+            question: "ما معنى القاعدة القانونية الشهيرة: (الحيازة في المنقول سند الملكية)؟",
+            options: [
+                "من حاز منقولاً بحسن نية وبسبب صحيح يُعتبر مالكاً له بمجرد حيازته (ما لم يكن مسروقاً أو ضائعاً)",
+                "من سرق هاتفاً يصبح مالكاً له فوراً",
+                "لا وجود للملكية في المنقولات"
+            ],
+            correct: 0,
+            explanation: "من حاز بحسن نية منقولاً أو سنداً لحامله فإنه يصبح مالكاً له إذا كانت حيازته مستندة إلى سبب صحيح، ويستثنى من ذلك الشيء المسروق أو الضائع حيث يحق لمالكه استرداده خلال 3 سنوات.",
+            ref: "المادة 835 و836 من القانون المدني الجزائري"
+        },
+        {
+            category: "التقادم المسقط",
+            question: "ما هي المدة العامة لتقادم الالتزامات والحقوق الشخصية في القانون المدني الجزائري إذا لم ينص القانون على مدة خاصة؟",
+            options: [
+                "يتقادم الالتزام بانقضاء خمس عشرة (15) سنة",
+                "يتقادم بعد سنة واحدة دائماً",
+                "لا تتقادم الديون أبداً"
+            ],
+            correct: 0,
+            explanation: "يتقادم الالتزام بانقضاء خمس عشرة (15) سنة فيما عدا الحالات التي ورد فيها نص خاص في القانون (مثل 5 سنوات للحقوق الدورية المتجددة وسنتين لحقوق التجار والأطباء).",
+            ref: "المادة 308 من القانون المدني الجزائري"
+        }
+    ];
+
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let userMistakes = [];
+    const arabicLetters = ["أ", "ب", "ج", "د"];
+
+    function startQuiz() {
+        document.getElementById("welcomeScreen").style.display = "none";
+        document.getElementById("resultScreen").style.display = "none";
+        document.getElementById("quizScreen").style.display = "block";
+        currentQuestionIndex = 0;
+        score = 0;
+        userMistakes = [];
+        loadQuestion();
+    }
+
+    function loadQuestion() {
+        const q = questions[currentQuestionIndex];
+
+        document.getElementById("questionCounter").innerText = `السؤال ${currentQuestionIndex + 1} من ${questions.length}`;
+        document.getElementById("scoreBadge").innerText = `النتيجة: ${score}`;
+        const progressPercent = (currentQuestionIndex / questions.length) * 100;
+        document.getElementById("progressBar").style.width = `${progressPercent}%`;
+
+        document.getElementById("categoryTag").innerText = `القسم: ${q.category}`;
+        document.getElementById("questionText").innerText = q.question;
+
+        const feedbackBox = document.getElementById("feedbackBox");
+        feedbackBox.style.display = "none";
+        feedbackBox.className = "feedback-box";
+
+        const nextBtn = document.getElementById("nextBtn");
+        nextBtn.disabled = true;
+        nextBtn.innerText = (currentQuestionIndex === questions.length - 1) ? "عرض النتيجة النهائية ←" : "السؤال التالي ←";
+
+        const optionsList = document.getElementById("optionsList");
+        optionsList.innerHTML = "";
+
+        q.options.forEach((optionText, index) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.innerHTML = `
+                <span class="option-letter">${arabicLetters[index]}</span>
+                <span>${optionText}</span>
+            `;
+            btn.onclick = () => selectAnswer(index, btn);
+            optionsList.appendChild(btn);
+        });
+    }
+
+    function selectAnswer(selectedIndex, selectedBtn) {
+        const q = questions[currentQuestionIndex];
+        const allButtons = document.querySelectorAll(".option-btn");
+
+        allButtons.forEach(btn => btn.disabled = true);
+
+        const feedbackBox = document.getElementById("feedbackBox");
+        const feedbackTitle = document.getElementById("feedbackTitle");
+        const feedbackExplanation = document.getElementById("feedbackExplanation");
+        const articleRef = document.getElementById("articleRef");
+
+        if (selectedIndex === q.correct) {
+            score++;
+            selectedBtn.classList.add("correct");
+            feedbackBox.classList.add("correct-feedback");
+            feedbackTitle.innerText = "✔ إجابة صحيحة!";
+        } else {
+            selectedBtn.classList.add("wrong");
+            allButtons[q.correct].classList.add("correct");
+            feedbackBox.classList.add("wrong-feedback");
+            feedbackTitle.innerText = `✖ إجابة خاطئة! الإجابة الصحيحة هي: (${q.options[q.correct]})`;
+
+            userMistakes.push({
+                questionNumber: currentQuestionIndex + 1,
+                question: q.question,
+                userAnswer: q.options[selectedIndex],
+                correctAnswer: q.options[q.correct],
+                explanation: q.explanation,
+                ref: q.ref
+            });
+        }
+
+        feedbackExplanation.innerText = q.explanation;
+        articleRef.innerText = `السند القانوني: ${q.ref}`;
+        feedbackBox.style.display = "block";
+
+        document.getElementById("scoreBadge").innerText = `النتيجة: ${score}`;
+        document.getElementById("nextBtn").disabled = false;
+    }
+
+    function nextQuestion() {
+        currentQuestionIndex++;
+        if (currentQuestionIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        document.getElementById("quizScreen").style.display = "none";
+        document.getElementById("resultScreen").style.display = "block";
+        document.getElementById("finalScore").innerText = score;
+
+        const percentage = Math.round((score / questions.length) * 100);
+        document.getElementById("finalPercentage").innerText = `من ${questions.length} (${percentage}%)`;
+
+        const resultTitle = document.getElementById("resultTitle");
+        const resultMessage = document.getElementById("resultMessage");
+        const toggleMistakesBtn = document.getElementById("toggleMistakesBtn");
+
+        if (percentage >= 85) {
+            resultTitle.innerText = "ممتاز! إلمام قانوني متين جداً";
+            resultMessage.innerText = "أداء ممتاز يعكس فهماً واضحاً للمبادئ الثابتة في القانون المدني الجزائري وتطبيقاتها العملية.";
+        } else if (percentage >= 60) {
+            resultTitle.innerText = "جيد جداً! مستوى قانوني مشجع";
+            resultMessage.innerText = "لديك معرفة جيدة بالأساسيات المدنية، ويمكنك مراجعة الأسئلة التي أخطأت فيها لتثبيت المواد القانونية.";
+        } else {
+            resultTitle.innerText = "بداية طيبة! فرصة جيدة للمراجعة";
+            resultMessage.innerText = "يمكنك الاطلاع على التصحيحات والمراجع القانونية أدناه ثم إعادة المحاولة لتحسين نتيجتك.";
+        }
+
+        if (userMistakes.length === 0) {
+            toggleMistakesBtn.style.display = "none";
+        } else {
+            toggleMistakesBtn.style.display = "inline-flex";
+            toggleMistakesBtn.innerText = `عرض الأخطاء وتصحيحها (${userMistakes.length})`;
+            renderMistakes();
+        }
+    }
+
+    function renderMistakes() {
+        const reviewSection = document.getElementById("reviewSection");
+        reviewSection.innerHTML = "<h3 style='margin-bottom: 16px; color: #0f5132;'>ملخص الأسئلة التي أخطأت فيها وتصحيحها القانوني:</h3>";
+
+        userMistakes.forEach(item => {
+            const div = document.createElement("div");
+            div.className = "review-item";
+            div.innerHTML = `
+                <h4>السؤال ${item.questionNumber}: ${item.question}</h4>
+                <p style="color: #b91c1c;"><strong>إجابتك:</strong> ${item.userAnswer}</p>
+                <p style="color: #15803d;"><strong>التصحيح القانوني:</strong> ${item.correctAnswer}</p>
+                <p style="color: #334155;"><strong>التعليل:</strong> ${item.explanation}</p>
+                <span class="article-ref">${item.ref}</span>
+            `;
+            reviewSection.appendChild(div);
+        });
+    }
+
+    function toggleMistakes() {
+        const reviewSection = document.getElementById("reviewSection");
+        reviewSection.style.display = (reviewSection.style.display === "none" || reviewSection.style.display === "")
+            ? "block"
+            : "none";
+    }
+
+    function restartQuiz() {
+        document.getElementById("quizScreen").style.display = "none";
+        document.getElementById("resultScreen").style.display = "none";
+        document.getElementById("reviewSection").style.display = "none";
+        document.getElementById("welcomeScreen").style.display = "block";
+    }
+</script>
+
+</body>
+</html>
